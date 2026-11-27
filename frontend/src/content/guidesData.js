@@ -172,7 +172,7 @@ A misspelled parameter is \`400 UNKNOWN_PARAMETER\` with the accepted names in \
     title: 'Accessing Bureau of Energy Efficiency (BEE) EV Charging Data via REST API',
     seoTitle: 'BEE EV charging station dataset via API',
     summary:
-      'How India’s central nodal agency (BEE) tracks 29,000+ public EV chargers, how coordinate sanitization works, and how to query the official dataset without scraping PDFs.',
+      'How BEE tracks 29,000+ Indian public EV chargers, how coordinate sanitization works, and how to query the dataset without scraping PDFs.',
     readTime: '6 min read',
     category: 'Open Data',
     content: `

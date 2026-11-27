@@ -16,3 +16,4 @@ ingest/out/
 ingest/.venv/
 __pycache__/
 .mobile-check/
+seo/
