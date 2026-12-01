@@ -60,7 +60,7 @@ export default function StatusPage() {
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-ink-muted">
           Live values read from the running service. Nothing on this page is a fixed claim: if a
-          probe fails it says so.
+          probe fails it says so. Last updated: 01 Dec 2026.
         </p>
       </header>
 

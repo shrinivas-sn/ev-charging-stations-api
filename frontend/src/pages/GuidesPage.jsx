@@ -105,7 +105,7 @@ export default function GuidesPage() {
           {guide.title}
         </h1>
         <p className="mt-3 text-base leading-relaxed text-ink-muted">{guide.summary}</p>
-        <p className="mt-2 text-xs text-ink-dim">{guide.readTime}</p>
+        <p className="mt-2 text-xs text-ink-dim">{guide.readTime} · Last updated: 01 Dec 2026</p>
 
         <hr className="my-8 border-line" />
 
