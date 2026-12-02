@@ -1,0 +1,12 @@
+{
+  "summary": "Why the India EV Charging Station Directory API exists: BEE's public charging station list as searchable JSON, who built it, and how to report issues.",
+  "problem": "The Bureau of Energy Efficiency publishes India's list of public EV charging stations as a PDF. A PDF cannot answer what developers actually ask: which stations are near this point, and which have the right connector and power.",
+  "whyBuilt": "I built this API to turn that list into keyless JSON with radius search and filters for connector, power, vehicle type, city and state, so EV apps and researchers do not each have to parse the PDF.",
+  "audiences": [
+    "Developers of EV, maps and trip-planning apps",
+    "Researchers and journalists studying charging coverage",
+    "Fleet and mobility teams"
+  ],
+  "howMade": "The ingest step parses BEE's published list of public charging stations, normalises each station and charging gun, and serves them as stored JSON. BEE publishes no licence for the file, so every response carries a source attribution.",
+  "updated": "2026-12-02"
+}

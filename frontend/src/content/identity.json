@@ -1,0 +1,72 @@
+{
+  "_generated": "Do not edit. Written by api-projects/pipeline/identity/sync-identity.js from the master identity file and this repo's api.json.",
+  "person": {
+    "id": "https://www.shrinivasn.com/#person",
+    "name": "Shrinivas Nemagoudar",
+    "url": "https://www.shrinivasn.com/",
+    "sameAs": [
+      "https://github.com/shrinivas-sn"
+    ]
+  },
+  "contact": {
+    "primaryEmail": "contact@shrinivasn.com",
+    "secondaryEmail": "shrinusn2001@gmail.com",
+    "categories": [
+      {
+        "id": "bug",
+        "label": "Bug report",
+        "when": "An endpoint returns an error or wrong data, or the portal breaks.",
+        "fields": [
+          "Endpoint or page URL",
+          "Request you sent (full URL or curl)",
+          "What you expected",
+          "What you got (status code and response)",
+          "Date and time (IST)"
+        ]
+      },
+      {
+        "id": "feature",
+        "label": "Feature request",
+        "when": "You need an endpoint, filter, field or format the API does not offer yet.",
+        "fields": [
+          "What you are trying to do",
+          "Endpoint, filter or field you need",
+          "How you will use it"
+        ]
+      },
+      {
+        "id": "data",
+        "label": "Data gap or error",
+        "when": "A record is missing, outdated, or differs from the official source.",
+        "fields": [
+          "Record (code, name or ID)",
+          "What is wrong or missing",
+          "Official source link that shows the correct value"
+        ]
+      },
+      {
+        "id": "question",
+        "label": "Question or collaboration",
+        "when": "You want more information, help using the API, or to work together.",
+        "fields": [
+          "Who you are and what you are building (optional)",
+          "Your question"
+        ]
+      }
+    ]
+  },
+  "project": {
+    "slug": "ev-charging-stations",
+    "name": "India EV Charging Station Directory API",
+    "repo": "https://github.com/shrinivas-sn/ev-charging-stations-api",
+    "portal": "https://ev-charging-stations-api.vercel.app",
+    "sourceName": "Bureau of Energy Efficiency (BEE), Ministry of Power — EV Public Charging Stations Data till 26th October 2025 (PDF)",
+    "sourceUrl": null,
+    "sourceLicense": "No licence published by BEE; republished with attribution (owner decision 15/10/2026).",
+    "notProvided": [
+      "real-time charger availability or occupancy",
+      "charging prices, payment or booking",
+      "opening hours (not in the BEE source)"
+    ]
+  }
+}

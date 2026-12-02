@@ -160,3 +160,9 @@ npm run dev                # portal, from frontend/, proxying /v1 to the API
 
 Code: MIT (see `package.json`). The data is republished under the terms in
 [Attribution](#attribution).
+
+<!-- identity:start -->
+## Built by
+
+Built and maintained by [Shrinivas Nemagoudar](https://www.shrinivasn.com/) ([GitHub](https://github.com/shrinivas-sn)). Why this API exists, and how to report a bug, a data error or a feature request: [About page](https://ev-charging-stations-api.vercel.app/about).
+<!-- identity:end -->
