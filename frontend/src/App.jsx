@@ -7,6 +7,7 @@ import DocsPage from './pages/DocsPage';
 import PlaygroundPage from './pages/PlaygroundPage';
 import GuidesPage from './pages/GuidesPage';
 import StatusPage from './pages/StatusPage';
+import AboutPage from './pages/AboutPage';
 import NotFoundPage from './pages/NotFoundPage';
 import { usePageMeta } from './lib/seo';
 
@@ -24,6 +25,7 @@ export function AppContent() {
           <Route path="/guides" element={<GuidesPage />} />
           <Route path="/guides/:id" element={<GuidesPage />} />
           <Route path="/status" element={<StatusPage />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

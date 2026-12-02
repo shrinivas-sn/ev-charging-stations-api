@@ -35,6 +35,11 @@ export const PAGE_META = {
     description:
       'Live service status, a latency probe you can run, and the source, coverage and known data problems of the BEE charging station list.',
   },
+  '/about': {
+    title: 'About India EV Charging API — purpose, creator & contact',
+    description:
+      'Why the India EV Charging Station Directory API exists, who built it, how BEE data is normalized, and how to report issues.',
+  },
 };
 
 export const NOT_FOUND_META = {
