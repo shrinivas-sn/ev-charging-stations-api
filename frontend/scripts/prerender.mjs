@@ -10,17 +10,22 @@ import {
   resolveSiteUrl,
 } from './dataset-summary.mjs';
 import {
+  buildAboutPageGraph,
   buildBreadcrumbListJsonLd,
   buildLlmsFullTxt,
   buildLlmsTxt,
   buildOpenApiSpec,
   buildTechArticleJsonLd,
+  buildWebApiGraph,
+  jsonLdScript,
   stripHtml,
 } from './geo.mjs';
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(projectDir, 'dist');
 const manifest = JSON.parse(await fs.readFile(path.join(projectDir, '..', 'api.json'), 'utf8'));
+const identity = JSON.parse(await fs.readFile(path.join(projectDir, 'src', 'content', 'identity.json'), 'utf8'));
+const about = JSON.parse(await fs.readFile(path.join(projectDir, 'src', 'content', 'about.json'), 'utf8'));
 const buildDate = '2026-12-01';
 
 const fileEnv = loadEnv('production', projectDir, '');
@@ -58,7 +63,15 @@ try {
     { route: '/playground', file: path.join(distDir, 'playground', 'index.html'), breadcrumbLabel: 'Playground' },
     { route: '/guides', file: path.join(distDir, 'guides', 'index.html'), breadcrumbLabel: 'Guides' },
     { route: '/status', file: path.join(distDir, 'status', 'index.html'), breadcrumbLabel: 'Status' },
-  ].map((page) => ({ ...page, ...PAGE_META[page.route] }));
+    {
+      route: '/about',
+      file: path.join(distDir, 'about', 'index.html'),
+      breadcrumbLabel: 'About',
+      aboutGraph: true,
+      title: `About India EV Charging API — purpose, creator & contact`,
+      description: about.summary,
+    },
+  ].map((page) => ({ ...page, ...(PAGE_META[page.route] || {}) }));
 
   const guidePages = EV_GUIDES.map((guide) => ({
     route: `/guides/${guide.id}`,
@@ -72,11 +85,13 @@ try {
       siteName: manifest.name,
       siteUrl: siteUrl || '',
       buildDate,
+      identity,
     }),
   }));
 
   const allPages = [...mainPages, ...guidePages];
   let docsBody = '';
+  let aboutBody = '';
   const guideBodies = [];
 
   /** Applies every shared head transformation for one page. */
@@ -134,10 +149,14 @@ try {
     if (!page.includeWebApi || !siteUrl) {
       output = output.replace(/[ \t]*<!--WEBAPI-LD-START-->[\s\S]*?<!--WEBAPI-LD-END-->\n?/, '');
     } else {
-      output = output.replace(/\s*<!--WEBAPI-LD-(?:START|END)-->/g, '');
+      output = output.replace(
+        /<!--WEBAPI-LD-START-->[\s\S]*?<!--WEBAPI-LD-END-->/,
+        `<!--WEBAPI-LD-START-->\n    ${jsonLdScript(buildWebApiGraph({ identity, manifest }))}\n    <!--WEBAPI-LD-END-->`
+      );
     }
 
     const extraLd = [];
+    if (page.aboutGraph) extraLd.push(buildAboutPageGraph({ identity, about, title: page.title }));
     if (page.article) extraLd.push(page.article);
     if (page.breadcrumbLabel) {
       extraLd.push(
@@ -150,7 +169,7 @@ try {
     }
     if (extraLd.length) {
       const ldScripts = extraLd
-        .map((obj) => `  <script type="application/ld+json">${JSON.stringify(obj)}</script>`)
+        .map((obj) => `  ${jsonLdScript(obj)}`)
         .join('\n');
       output = output.replace('</head>', `${ldScripts}\n  </head>`);
     }
@@ -173,6 +192,7 @@ try {
     );
 
     if (page.route === '/docs') docsBody = stripHtml(body);
+    if (page.route === '/about') aboutBody = stripHtml(body);
     if (page.guide) guideBodies.push({ id: page.guide.id, title: page.guide.title, text: stripHtml(body) });
 
     const html = renderHead(
@@ -231,7 +251,7 @@ try {
   const geoPortalUrl = siteUrl || manifest.deploy.portal_url;
   await fs.writeFile(
     path.join(distDir, 'llms.txt'),
-    buildLlmsTxt({ manifest, guides: EV_GUIDES, portalUrl: geoPortalUrl })
+    buildLlmsTxt({ manifest, guides: EV_GUIDES, portalUrl: geoPortalUrl, identity })
   );
   await fs.writeFile(
     path.join(distDir, 'llms-full.txt'),
@@ -241,11 +261,13 @@ try {
       portalUrl: geoPortalUrl,
       docsBody,
       guideBodies,
+      identity,
+      aboutBody,
     })
   );
   await fs.writeFile(
     path.join(distDir, 'openapi.json'),
-    `${JSON.stringify(buildOpenApiSpec({ manifest }), null, 2)}\n`
+    `${JSON.stringify(buildOpenApiSpec({ manifest, identity }), null, 2)}\n`
   );
 
   console.log(
