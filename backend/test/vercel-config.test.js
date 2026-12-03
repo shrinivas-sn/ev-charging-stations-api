@@ -9,7 +9,7 @@ const path = require("node:path");
 
 const config = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "vercel.json"), "utf8"));
 
-const REWRITE_SOURCES = ["/health", "/v1", "/v1/(.*)", "/docs", "/playground", "/status", "/guides", "/guides/:id"];
+const REWRITE_SOURCES = ["/health", "/v1", "/v1/(.*)", "/docs", "/playground", "/status", "/about", "/guides", "/guides/:id"];
 
 describe("vercel.json", () => {
   test("regions pins the function to Mumbai", () => {
@@ -31,7 +31,7 @@ describe("vercel.json", () => {
     assert.equal(config.outputDirectory, "frontend/dist");
   });
 
-  test("rewrites stay the eight known routes, in order", () => {
+  test("rewrites stay the nine known routes, in order", () => {
     assert.deepEqual(config.rewrites.map((r) => r.source), REWRITE_SOURCES);
   });
 
