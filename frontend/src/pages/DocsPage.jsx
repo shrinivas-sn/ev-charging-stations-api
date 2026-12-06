@@ -114,15 +114,6 @@ export default function DocsPage() {
             </a>
             .
           </p>
-          <p className="mt-1 text-xs">{dataset.attribution}</p>
-          <p className="mt-2 text-xs">
-            Machine-readable specs:{' '}
-            <a href="/openapi.json" className="link font-mono">openapi.json</a>
-            {' · '}
-            <a href="/llms.txt" className="link font-mono">llms.txt</a>
-            {' · '}
-            <a href="/llms-full.txt" className="link font-mono">llms-full.txt</a>
-          </p>
         </div>
       </header>
 
