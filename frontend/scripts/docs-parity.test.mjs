@@ -50,6 +50,7 @@ test('no page or guide repeats retired fields or sample-data claims', () => {
   const banned = [/total_capacity_kw/, /took_ms/, /generated sample/i, /not official Government/i, /data\.gov\.in/, /stations_with_this_connector/, /\bstation\.name\b/, /RateLimit-Remaining/];
   for (const dir of dirs) {
     for (const file of readdirSync(new URL(dir, import.meta.url))) {
+      if (file === 'identity.json') continue; // generated portfolio embeds other APIs' one-liners (e.g. data.gov.in)
       const text = readFileSync(new URL(dir + file, import.meta.url), 'utf8');
       for (const pattern of banned) assert.ok(!pattern.test(text), `${dir}${file} matches ${pattern}`);
     }
