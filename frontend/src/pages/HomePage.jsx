@@ -78,7 +78,7 @@ export default function HomePage() {
       <section className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            India EV charging station directory API
+            India EV Charging Station API
           </h1>
           <p className="mt-4 max-w-prose text-base leading-relaxed text-ink-muted">
             Every public charging station on the Bureau of Energy Efficiency&apos;s list, as a REST API. Ask

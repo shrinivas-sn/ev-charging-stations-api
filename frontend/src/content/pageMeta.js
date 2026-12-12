@@ -11,9 +11,9 @@ export const SITE_NAME = 'India EV Charging Station Directory API';
 
 export const PAGE_META = {
   '/': {
-    title: 'India EV Charging Station Directory API',
+    title: 'EV Charging Station API India — Free, No Key (BEE)',
     description:
-      'Keyless REST API for India’s public EV charging stations from BEE: radius search with vehicle, AC/DC, charging standard and per-gun power filters.',
+      "Free, keyless API for India's public EV charging stations from BEE: search by radius, city, operator, connector type and AC/DC power. JSON.",
   },
   '/docs': {
     title: 'API reference — India EV Charging Station API',
