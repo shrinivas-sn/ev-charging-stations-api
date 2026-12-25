@@ -415,8 +415,9 @@ function getConnectors() {
   return { data, meta: { count: data.length, ...sourceMeta() } };
 }
 
+// meta.json alone: /health and / must not parse the 21 MB station file.
 function getDatasetMeta() {
-  return load().meta;
+  return require(path.join(DATA_DIR, "meta.json"));
 }
 
 module.exports = {
